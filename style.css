@@ -1,0 +1,261 @@
+  /* Day 1: Reset default styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Day 2: Color scheme + theme variables */
+  :root {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --text: #eaf0ff;
+    --muted: #b8c2e0;
+    --primary: #4f8cff;
+    --accent: #ff6b6b;
+    --border: rgba(255, 255, 255, 0.12);
+
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  /* Element selector example */
+  body {
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 20% 0%, rgba(79,140,255,0.25), transparent 55%),
+                radial-gradient(900px 500px at 85% 10%, rgba(255,107,107,0.18), transparent 60%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Centering technique: max-width + margin auto */
+  header, main, footer {
+    width: min(1000px, 92%);
+    margin: 0 auto;
+  }
+
+  /* Header (Flexbox layout) */
+  header {
+    position: sticky;   /* positioning requirement (sticky) */
+    top: 0;
+    z-index: 10;
+
+    background: rgba(17, 26, 46, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    margin-top: 16px;
+    padding: 18px 18px;
+  }
+
+  header h1 {
+    font-size: 1.35rem;
+    letter-spacing: 0.2px;
+  }
+
+  header p {
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Nav */
+  nav {
+    margin-top: 14px;
+  }
+
+  /* Class selector example */
+  .nav-list {
+    list-style: none;
+    display: flex;            /* Flexbox requirement */
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-list li {
+  margin: 0;
+  padding: 0;
+}
+
+  /* Link styling + hover pseudo-class */
+  nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+
+  nav a:hover {
+    background: rgba(79, 140, 255, 0.18);
+    border-color: rgba(79, 140, 255, 0.55);
+    transform: translateY(-1px);
+  }
+
+  /* Sections */
+  section {
+    background: rgba(17, 26, 46, 0.55);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    margin: 18px 0;
+    padding: 18px;
+  }
+
+  section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  section p {
+    color: var(--muted);
+  }
+
+  /* About image */
+  #about img {                 /* ID selector example */
+    display: block;
+    margin-top: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Skills list */
+  #skills ul {
+    margin-top: 10px;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+
+  /* Projects cards look */
+  article {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.18);
+  }
+
+  article h3 {
+    margin-bottom: 6px;
+  }
+
+  article a {
+    color: var(--primary);
+  }
+  article a:hover {
+    color: var(--accent);
+  }
+
+  #gallery figure {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.18);
+  }
+
+  #gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  #gallery figcaption {
+    padding: 10px;
+    color: var(--muted);
+  }
+
+  /* Turn gallery into grid if you have multiple figures */
+  #gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  #gallery h2, #gallery p {
+    grid-column: 1 / -1;
+  }
+
+  /* Form styling */
+  form {
+    margin-top: 12px;
+    display: grid;
+    gap: 12px;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input, textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.20);
+    color: var(--text);
+    outline: none;
+  }
+
+  /* Pseudo-class focus */
+  input:focus, textarea:focus {
+    border-color: rgba(79, 140, 255, 0.7);
+    box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
+  }
+
+  /* Button */
+  .btn, button[type="submit"], button[type="reset"] {
+    padding: 10px 14px;
+    border: 1px solid rgba(79,140,255,0.6);
+    background: rgba(79,140,255,0.18);
+    color: var(--text);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease;
+    width: fit-content;
+  }
+
+  button[type="reset"] {
+    border-color: rgba(255,107,107,0.6);
+    background: rgba(255,107,107,0.14);
+  }
+
+  .btn:hover, button[type="submit"]:hover, button[type="reset"]:hover {
+    transform: translateY(-1px);
+    background: rgba(79,140,255,0.28);
+  }
+
+  /* Footer */
+  footer {
+    margin-bottom: 20px;
+    padding: 16px 0;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Day 5: Responsive design (media query) */
+  @media (max-width: 768px) {
+    header {
+      position: static; /* easier reading on small screens */
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    nav a {
+      text-align: center;
+    }
+
+    #gallery {
+      grid-template-columns: 1fr;
+    }
+  }
